@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIMENTAÇÃO DE ESTOQUE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('cadastro_produto')}}" >Cadastrar/Listar Produtos</a>
+         <a href ="{{ url_for('logout') }}">Sair</a>
+    </div>
+        <h2>Movimentação de Estoque</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Produto</th>
+                    <th>Tipo</th>
+                    <th>Quantidade</th>
+                    <th>Data</th>
+                    <th>Usuário</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mov in movimentacoes %}
+                <tr>
+                    <td>{{ mov.produto_id }}</td>
+                    <td>{{ mov.tipo_movimentacao }}</td>
+                    <td>{{ mov.quantidade }}</td>
+                    <td>{{ mov.data_movimentacao }}</td>
+                    <td>{{ mov.nome }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

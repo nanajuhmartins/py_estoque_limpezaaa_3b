@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset = "UTF-8">
+    <title>CADASTRO E LISTAGEM DE PRODUTO</title>
+    <link rel="stylesheet" href "{{url_for('static', filename='stylecss'}}">
+</head>
+<body>
+    <div class="container">
+       <div class="header">
+       <h1>Olá, {{ usuario }}!</h1>
+       <div class="nav-links">
+         <a href="{{ url-for('estoque') }}" >Ver Estoque</a>
+         <a href="{{ url-for('logout') }}" >Sair</a>
+       </div>
+    </div>
+
+    <div class="Form-container">
+        <h2>Cadastrar/Adcinar Produto</h2>
+        <form action= "{{ url_for9'cadastro_produto' }}" , method="post">
+            <label for="nome">Nome do Produto:</label>
+            <input type="text" id-"nome" name"nome" required>
+
+            <label for="Descrição">Descrição:</label>
+            <textarea id="descrição" name"descrição"></textarea>
+            
+            <label for="preco">Preço:</label>
+            <input type="number" id="quantidade_minima" name="quantidade_minima" value="1" min="1" required>
+            <button type="submit"> Cadastrar Produto</button>
+        </form>
+    </div>
+           <hr>
+
+           <div class="lost-container">
+              <h2>Listar Produtos</h2>
+               <table>
+                  <thead>
+                      <tr>
+                           <th>Nome</th>
+                           <th>Descrição</th>
+                           <th>Quantidade</th>
+                           <th>Qtd.Mínima</th>
+                           <th>Preço</th>
+                           <th>Ações</th>
+                      </tr>
+                  </thead>
+               </table>
+               <tbody>
+                (% for poduto in produto %)
+                <tr class="(% if produto.quantidade <= produtoquantidade_minima %) alerta-estoque-baixo[% endif %]">
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.descricao }}</td>
+                    <td>{{ produto.quantidade }}</td>
+                    <td>{{ produto.quantidade_minima}}</td>
+                    <td>{{ "%.2f" format(produtopreco) }}</td>
+                    <td>
+                        <form action="{{ url_for('saida_produto', produto_id=produto.id)}}" method="post">
+                          <input type="number" name="quantidade_saida" value="1" min"1" max="{{produto.quamtidade}}"  style="width: 50px;">
+                          <button type="submit">Saida</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                    <tr>
+                      <td colspam="6">Nenhum produtocadastrado. </td>
+                                                                                                                                                                                                                                                                                                                                                      </tr>
+                (% endfor %)
+                
+                 </tbody>
+            </table>
+        </div>
+
+   </div>
+</body>
+</html>
+
+        
